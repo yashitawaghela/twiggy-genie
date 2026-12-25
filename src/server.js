@@ -359,13 +359,13 @@ app.post("/api/chat", async (req, res, next) => {
       ],
 
       tree_nut: [
-      "almond", "almonds",
-      "cashew", "cashews", "kaju",
-      "walnut", "walnuts", "akhrot",
-      "pistachio", "pistachios", "pista",
-      "hazelnut", "hazelnuts",
-      "pecan", "pecans",
-      "brazil nut", "macadamia"
+        "almond", "almonds",
+        "cashew", "cashews", "kaju",
+        "walnut", "walnuts", "akhrot",
+        "pistachio", "pistachios", "pista",
+        "hazelnut", "hazelnuts",
+        "pecan", "pecans",
+        "brazil nut", "macadamia"
       ],
 
       gluten: [
@@ -449,17 +449,17 @@ app.post("/api/chat", async (req, res, next) => {
     });
 
     // Step 7: Rank eligible dishes
-    // Step 7: Rank eligible dishes
-const recommendations = recommendDishes({
-  dishes: eligibleDishes,
-  restaurantsById: restaurantMap,
-  profile,
-  maxBudget: preferences.maxBudget ?? undefined,
-  spicePreference: preferences.spicePreference ?? undefined,
-  cuisine: preferences.cuisine ?? undefined,
-  requestedItem: preferences.itemName,
-  limit: 10
-});
+    const recommendations = recommendDishes({
+      dishes: eligibleDishes,
+      restaurantsById: restaurantMap,
+      profile,
+      maxBudget: preferences.maxBudget ?? undefined,
+      spicePreference: preferences.spicePreference ?? undefined,
+      cuisine: preferences.cuisine ?? undefined,
+      requestedItem: preferences.itemName,
+      limit: 10
+    });
+
     // Step 8: Return results
     return res.json({
       success: true,
@@ -489,7 +489,5 @@ app.use((err, _req, res, _next) => {
 
 // Start server
 app.listen(PORT, () => {
-  console.log(
-    `Twiggy Genie API running at http://localhost:${PORT}`
-  );
+  console.log(`Twiggy Genie API running on port ${PORT}`);
 });
