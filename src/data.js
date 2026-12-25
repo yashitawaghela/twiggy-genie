@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const here = path.dirname(fileURLToPath(import.meta.url));
+const dataDir = path.resolve(here, '../data');
+const load = name => JSON.parse(fs.readFileSync(path.join(dataDir, name), 'utf8'));
+export const restaurants = load('restaurants.json');
+export const dishes = load('dishes.json');
+export const intents = load('intents.json');
+export const restaurantById = new Map(restaurants.map(r => [r.id, r]));
+export const dishById = new Map(dishes.map(d => [d.id, d]));
