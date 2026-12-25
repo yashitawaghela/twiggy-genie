@@ -1,4 +1,10 @@
-# Twiggy Genie — Backend starter (Milestone 1)
+# Twiggy Genie 🌱
+
+🚀 **Live Demo:** [Try Twiggy Genie](https://twiggy-genie-frontend-six.vercel.app/)
+
+An AI-powered food recommendation assistant that helps users discover food based on their preferences, dietary requirements, budget, and location.
+
+---# Twiggy Genie — Backend starter (Milestone 1)
 
 This starter imports the supplied competition JSON data and exposes restaurant/menu/search APIs. It does not place orders yet.
 
